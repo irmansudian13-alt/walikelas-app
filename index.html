@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Wali Kelas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    </head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+           <div class="logo">
+                <img src="images/17896247LOGOSMKN1CILAKUCIANJUR.png" alt="Logo SMK N 1 Cilaku Cianjur">
+                <h3>Wali Kelas App</h3>
+            </div>
+            <nav>
+                <ul>
+                    <li data-section="dashboard"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li data-section="biodata-wali-kelas"><a href="#"><i class="fas fa-user-tie"></i> Biodata Wali Kelas</a></li>
+                    <li data-section="data-murid"><a href="#"><i class="fas fa-users"></i> Data Murid</a></li>
+                    <li data-section="program-kerja"><a href="#"><i class="fas fa-tasks"></i> Program Kerja</a></li>
+                    <li data-section="rekap-kehadiran-harian"><a href="#"><i class="fas fa-calendar-alt"></i> Input Kehadiran Bulanan</a></li>
+                    <li data-section="rekap-kehadiran-bulanan"><a href="#"><i class="fas fa-chart-line"></i> Rekapitulasi Kehadiran</a></li>
+                    <li data-section="grafik-kehadiran"><a href="#"><i class="fas fa-chart-bar"></i> Grafik Kehadiran</a></li>
+                    <li data-section="ketuntasan-belajar"><a href="#"><i class="fas fa-clipboard-check"></i> Ketuntasan Belajar</a></li>
+                    <li data-section="bimbingan-murid"><a href="#"><i class="fas fa-comments"></i> Bimbingan Murid (Buku Kasus)</a></li>
+                    <li data-section="mutasi-siswa"><a href="#"><i class="fas fa-exchange-alt"></i> Mutasi Siswa</a></li>
+                    <li data-section="rekap-laporan"><a href="#"><i class="fas fa-file-alt"></i> Rekap Laporan Per Bulan</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Selamat Datang di Aplikasi Wali Kelas</h1>
+            </header>
+
+            <section id="dashboard" class="app-section active-section">
+                <h2>Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Jumlah Murid Aktif</h3>
+                        <p id="totalMuridAktif">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Program Kerja Bulan Ini</h3>
+                        <p id="programKerjaCount">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Siswa Bermasalah Bulan Ini</h3>
+                        <p id="bimbinganCount">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Rata-rata Kehadiran Bulan Ini</h3>
+                        <p id="rataRataKehadiran">0%</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="biodata-wali-kelas" class="app-section">
+                <h2>Biodata Wali Kelas</h2>
+                <form id="formBiodata" class="form-card">
+                    <div class="form-group">
+                        <label for="namaWali">Nama Lengkap:</label>
+                        <input type="text" id="namaWali" name="namaWali" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nipWali">NIP:</label>
+                        <input type="text" id="nipWali" name="nipWali" pattern="[0-9]*" title="Hanya angka yang diperbolehkan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kelasAmpu">Kelas yang Diampu:</label>
+                        <input type="text" id="kelasAmpu" name="kelasAmpu" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan Biodata</button>
+                </form>
+                <div class="data-display" id="biodataDisplay">
+                </div>
+            </section>
+
+            <section id="data-murid" class="app-section">
+                <h2>Data Murid</h2>
+                <form id="formDataMurid" class="form-card">
+                    <div class="form-group">
+                        <label for="namaMurid">Nama Murid:</label>
+                        <input type="text" id="namaMurid" name="namaMurid" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nisnMurid">NISN:</label>
+                        <input type="text" id="nisnMurid" name="nisnMurid" pattern="[0-9]*" title="Hanya angka yang diperbolehkan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="genderMurid">Jenis Kelamin:</label>
+                        <select id="genderMurid" name="genderMurid" required>
+                            <option value="">Pilih</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tambah Murid</button>
+                </form>
+                <div class="data-display" id="daftarMurid">
+                    </div>
+            </section>
+
+            <section id="program-kerja" class="app-section">
+                <h2>Program Kerja</h2>
+                <form id="formProgramKerja" class="form-card">
+                    <div class="form-group">
+                        <label for="namaProgram">Nama Program:</label>
+                        <input type="text" id="namaProgram" name="namaProgram" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Bulan Dikerjakan:</label>
+                        <div id="bulanProgramKerja" class="checkbox-group">
+                            </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tambah Program</button>
+                </form>
+                <div class="data-display" id="programKerjaDisplay">
+                    </div>
+            </section>
+
+            <section id="rekap-kehadiran-harian" class="app-section">
+                <h2>Input Kehadiran Bulanan</h2>
+                <div class="form-card">
+                    <div class="form-group">
+                        <label for="bulanInputKehadiran">Pilih Bulan Input Kehadiran:</label>
+                        <select id="bulanInputKehadiran"></select>
+                    </div>
+                    <div id="kehadiranBulananInputContainer" class="data-display">
+                        </div>
+                    <button id="saveKehadiranBulananBtn" class="btn btn-primary" style="display:none;">Simpan Kehadiran</button>
+                </div>
+            </section>
+
+            <section id="rekap-kehadiran-bulanan" class="app-section">
+                <h2>Rekapitulasi Kehadiran</h2>
+                <div class="form-card">
+                    <div class="form-group">
+                        <label for="bulanRekapKehadiran">Pilih Bulan Rekapitulasi:</label>
+                        <select id="bulanRekapKehadiran"></select>
+                    </div>
+                    <div id="dataRekapKehadiran" class="data-display">
+                        </div>
+                </div>
+            </section>
+
+            <section id="grafik-kehadiran" class="app-section">
+                <h2>Grafik Kehadiran Tahunan</h2>
+                <div class="form-card">
+                    <div class="form-group">
+                        <label for="grafikTahunPilih">Pilih Tahun Ajaran:</label>
+                        <select id="grafikTahunPilih">
+                            <option value="">Pilih Tahun</option>
+                            <option value="2025/2026">2025/2026</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="kehadiranChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ketuntasan-belajar" class="app-section">
+                <h2>Ketuntasan Belajar</h2>
+                <form id="formKetuntasan" class="form-card">
+                    <div class="form-group">
+                        <label for="muridKetuntasan">Nama Murid:</label>
+                        <select id="muridKetuntasan" required>
+                            <option value="">Pilih Murid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mapelKetuntasan">Mata Pelajaran:</label>
+                        <input type="text" id="mapelKetuntasan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggalPerbaikan">Tanggal Perbaikan (Opsional):</label>
+                        <input type="date" id="tanggalPerbaikan">
+                    </div>
+                    <div class="form-group">
+                        <label for="nilaiAwal">Nilai Awal:</label>
+                        <input type="number" id="nilaiAwal" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="kktpKetuntasan">KKTP:</label>
+                        <input type="number" id="kktpKetuntasan" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nilaiAkhir">Nilai Akhir:</label>
+                        <input type="number" id="nilaiAkhir" min="0" max="100" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan Ketuntasan</button>
+                </form>
+                <div class="data-display" id="dataKetuntasan">
+                    </div>
+            </section>
+
+            <section id="bimbingan-murid" class="app-section">
+                <h2>Bimbingan Murid (Buku Kasus)</h2>
+                <form id="formBimbingan" class="form-card">
+                    <div class="form-group">
+                        <label for="muridBimbingan">Nama Murid:</label>
+                        <select id="muridBimbingan" required>
+                            <option value="">Pilih Murid</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggalKasus">Tanggal Kasus:</label>
+                        <input type="date" id="tanggalKasus" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bentukPelanggaran">Bentuk Pelanggaran/Masalah:</label>
+                        <textarea id="bentukPelanggaran" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="tindakLanjut">Tindak Lanjut:</label>
+                        <textarea id="tindakLanjut" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="keteranganBimbingan">Keterangan:</label>
+                        <textarea id="keteranganBimbingan" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan Kasus</button>
+                </form>
+                <div class="data-display" id="dataBimbingan">
+                    </div>
+            </section>
+
+            <section id="mutasi-siswa" class="app-section">
+                <h2>Mutasi Siswa</h2>
+                <div class="form-card">
+                    <h3>Mutasi Keluar</h3>
+                    <form id="formMutasiKeluar">
+                        <div class="form-group">
+                            <label for="muridMutasiKeluar">Murid:</label>
+                            <select id="muridMutasiKeluar" required>
+                                <option value="">Pilih Murid</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggalMutasiKeluar">Tanggal Mutasi Keluar:</label>
+                            <input type="date" id="tanggalMutasiKeluar" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tujuanMutasi">Tujuan Mutasi:</label>
+                            <input type="text" id="tujuanMutasi" placeholder="Contoh: Pindah ke SMPN X" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Catat Mutasi Keluar</button>
+                    </form>
+                </div>
+
+                <div class="form-card mt-3">
+                    <h3>Mutasi Masuk</h3>
+                    <form id="formMutasiMasuk">
+                        <div class="form-group">
+                            <label for="namaMutasiMasuk">Nama Murid:</label>
+                            <input type="text" id="namaMutasiMasuk" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nisnMutasiMasuk">NISN Murid:</label>
+                            <input type="text" id="nisnMutasiMasuk" pattern="[0-9]*" title="Hanya angka yang diperbolehkan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="genderMutasiMasuk">Jenis Kelamin:</label>
+                            <select id="genderMutasiMasuk" required>
+                                <option value="">Pilih</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggalMutasiMasuk">Tanggal Mutasi Masuk:</label>
+                            <input type="date" id="tanggalMutasiMasuk" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="asalSekolah">Asal Sekolah:</label>
+                            <input type="text" id="asalSekolah" placeholder="Contoh: Dari SMPN Y" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Catat Mutasi Masuk</button>
+                    </form>
+                </div>
+                <div class="data-display" id="dataMutasi">
+                    </div>
+            </section>
+
+            <section id="rekap-laporan" class="app-section">
+                <h2>Rekap Laporan Per Bulan</h2>
+                <div class="form-card">
+                    <div class="form-group">
+                        <label for="bulanLaporan">Pilih Bulan Laporan:</label>
+                        <select id="bulanLaporan"></select>
+                    </div>
+                    <button id="cetakPdfButton" class="btn btn-primary">Cetak Laporan PDF</button>
+                    <div id="laporan-content-to-print" class="data-display" style="border: 1px dashed #ccc; padding: 15px; margin-top: 20px; min-height: 100px;">
+                        <p>Pilih bulan di atas untuk melihat laporan dan mencetak PDF.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/script.js"></script> </body>
+</html>
